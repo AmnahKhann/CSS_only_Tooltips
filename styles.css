@@ -1,0 +1,78 @@
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.avatar{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-image: url(https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+/*now if we hover, this text shows up*/
+
+.avatar::before{
+    --translate-y: calc(-100% - (var(--arrow-size)));
+    background: var(--tooltip-color);
+    content: attr(data-tooltip);
+    color: white;
+    padding: .5rem;
+    width: max-content; /*so that container size increases with text*/
+    max-width: 100%; /*so that it doesnt escape the edges of image*/
+    border-radius: .3rem;
+    text-align: center;
+}
+
+.avatar::after{
+    --translate-y: calc(-1 * var(--arrow-size));
+}
+
+.avatar::after, .avatar::before{
+    --scale: 0;
+    --arrow-size: 10px;
+    --tooltip-color: purple;
+
+    position: absolute;
+    top: -.35rem;
+    transform: translateX(-50%) translateY(var(--translate-y, 0)) scale(var(--scale));
+    left: 50%;
+    /*if we do the left 50% only without the translateX, it centres the left boundary of our container not the container itself, so bring it back by 50% of the space it is taking. translate Y negative brings it above our image.*/
+    transition: 50ms transform;
+    transform-origin: bottom center;
+    /*now it looks as if coming from the image rather than the mid of nowhere*/
+}
+
+
+
+.avatar:hover::before, .avatar:hover::after{
+    --scale: 1;
+}
+
+/*for making the arrow*/
+.avatar::after{
+    content: '';
+/*    width: 10px;
+    height: 10px;
+    background-color: black;*/
+    border: var(--arrow-size) solid transparent;
+    border-top-color: var(--tooltip-color);
+    /*to position the arrow, first set its size to arrow size*/
+    transform-origin: top center;
+}
+
+
+
+/*the main trics used in this, are
+1.  acquiring html data by using data attributes in html inside opening tag, accessing them in css by content: attr(data-...)
+2. declare a scale variable, put it to 0 initially, and in hover::before put it to 1. then in transform put scale(var(--scale)) after translateX and translate Y [translateX to -50% after setting left to 50%, and translateY to -100%]
+*/
